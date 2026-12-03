@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/miEstilo.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">MarketTrack</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="producto.html">Producto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="confirmacion.html">Confirmación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="inventario.html">Inventario</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registro.html">Registro</a></li>
+                    <li class="nav-item ms-2"><span id="infoUsuario" class="text-white me-2 fw-bold"></span></li>
+                    <li class="nav-item"><button class="btn btn-sm btn-danger" onclick="cerrarSesion()">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="presentacion py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1>Tu tienda en linea<br>en un solo lugar</h1>
+                    <p>Encuentra productos para ti a buenos precios.</p>
+                    <a class="btn btn-primary" href="catalogo.html">Ver productos</a>
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <div class="foto-principal"><img src="https://images.pexels.com/photos/6214470/pexels-photo-6214470.jpeg?auto=compress&cs=tinysrgb&w=800" class="img-fluid h-100" alt="Tienda en linea"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container my-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h4>Productos mas vendidos</h4>
+            <a class="texto-azul" href="catalogo.html">Ver todos</a>
+        </div>
+        <div class="row g-3 mt-1">
+            <div class="col-6 col-md-3">
+                <div class="card h-100">
+                    <div class="foto-producto"><img src="https://images.unsplash.com/photo-1559743345-24713f59f5e3?auto=format&fit=crop&w=600&q=80" class="img-fluid h-100" alt="Audifonos Bluetooth"></div>
+                    <div class="card-body">
+                        <h6>Audifonos Bluetooth</h6>
+                        <p class="mb-2">$399</p>
+                        <a class="btn btn-primary btn-sm" href="producto.html" onclick="seleccionarProducto(1)">Ver</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card h-100">
+                    <div class="foto-producto"><img src="https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg?auto=compress&cs=tinysrgb&w=600" class="img-fluid h-100" alt="Reloj inteligente"></div>
+                    <div class="card-body">
+                        <h6>Reloj inteligente</h6>
+                        <p class="mb-2">$699</p>
+                        <a class="btn btn-primary btn-sm" href="producto.html" onclick="seleccionarProducto(2)">Ver</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card h-100">
+                    <div class="foto-producto"><img src="https://images.unsplash.com/photo-1549400854-b4300f444934?auto=format&fit=crop&w=600&q=80" class="img-fluid h-100" alt="Bocina portatil"></div>
+                    <div class="card-body">
+                        <h6>Bocina portatil</h6>
+                        <p class="mb-2">$499</p>
+                        <a class="btn btn-primary btn-sm" href="producto.html" onclick="seleccionarProducto(3)">Ver</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card h-100">
+                    <div class="foto-producto"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80" class="img-fluid h-100" alt="Cargador rapido"></div>
+                    <div class="card-body">
+                        <h6>Cargador rapido</h6>
+                        <p class="mb-2">$199</p>
+                        <a class="btn btn-primary btn-sm" href="producto.html" onclick="seleccionarProducto(4)">Ver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>MarketTrack 2026 | "Lo que necesitas lo mas cerca de ti" Diseñadores: Jose Luis Arredondo Hernandez | Marcos Alvaro Martinez Ibarra | Edgar Uriel Jimenez Hernandez</p>
+            <div class="d-flex justify-content-center gap-4">
+                <a href="#" class="fs-4 redes" title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="fs-4 redes" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="fs-4 redes" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="fs-4 redes" title="TikTok"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarAcceso('Cliente');
+        });
+    </script>
+</body>
+</html>

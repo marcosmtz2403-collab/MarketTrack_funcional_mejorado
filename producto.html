@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto</title>
+    <link rel="stylesheet" href="css/miEstilo.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">MarketTrack</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="producto.html">Producto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="confirmacion.html">Confirmación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="inventario.html">Inventario</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registro.html">Registro</a></li>
+                    <li class="nav-item ms-2"><span id="infoUsuario" class="text-white me-2 fw-bold"></span></li>
+                    <li class="nav-item"><button class="btn btn-sm btn-danger" onclick="cerrarSesion()">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="border p-4 rounded text-center bg-white platillo1">
+                    <img id="imgProducto" src="https://images.unsplash.com/photo-1559743345-24713f59f5e3?auto=format&fit=crop&w=600&q=80" class="img-fluid rounded" alt="Producto">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="border p-4 rounded bg-white">
+                    <h2 id="nombreProducto">Nombre del Producto</h2>
+                    <p id="codigoProducto" class="text-muted">Código de barras: 123456789012</p>
+                    <h3 id="precioProducto" class="text-primary mb-3">$10.00</h3>
+                    <p id="descripcionProducto">Aqui se le mostara</p>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Cantidad:</label>
+                        <input id="cantidadProducto" type="number" class="form-control" value="1" min="1" style="max-width: 100px;">
+                    </div>
+                    <a class="btn btn-dark w-100" href="carrito.html" onclick="agregarAlCarrito()">Agregar al Carrito</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>MarketTrack 2026 | "Lo que necesitas lo mas cerca de ti" Diseñadores: Jose Luis Arredondo Hernandez | Marcos Alvaro Martinez Ibarra | Edgar Uriel Jimenez Hernandez</p>
+            <div class="d-flex justify-content-center gap-4">
+                <a href="#" class="fs-4 redes" title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="fs-4 redes" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="fs-4 redes" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="fs-4 redes" title="TikTok"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarAcceso('Cliente');
+            mostrarProducto();
+        });
+    </script>
+</body>
+</html>

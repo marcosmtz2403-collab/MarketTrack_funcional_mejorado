@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario</title>
+    <link rel="stylesheet" href="css/miEstilo.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.html">MarketTrack</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="producto.html">Producto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="confirmacion.html">Confirmación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="inventario.html">Inventario</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registro.html">Registro</a></li>
+                    <li class="nav-item ms-2"><span id="infoUsuario" class="text-white me-2 fw-bold"></span></li>
+                    <li class="nav-item"><button class="btn btn-sm btn-danger" onclick="cerrarSesion()">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="contenido">
+        <div class="encabezado">
+            <h1>Inventario</h1>
+            <a class="boton" href="registro.html">+ Registrar producto</a>
+        </div>
+        <table>
+            <tr>
+                <th>Producto</th>
+                <th>Código</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+            </tr>
+        <tbody id="listaInventario"></tbody>
+        </table>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>MarketTrack 2026 | "Lo que necesitas lo mas cerca de ti" Diseñadores: Jose Luis Arredondo Hernandez | Marcos Alvaro Martinez Ibarra | Edgar Uriel Jimenez Hernandez</p>
+            <div class="d-flex justify-content-center gap-4">
+                <a href="#" class="fs-4 redes" title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="fs-4 redes" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="fs-4 redes" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="fs-4 redes" title="TikTok"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarAcceso('Administrador');
+            mostrarInventario();
+        });
+    </script>
+</body>
+</html>

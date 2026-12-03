@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/miEstilo.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.html">MarketTrack</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="producto.html">Producto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="confirmacion.html">Confirmación</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="inventario.html">Inventario</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registro.html">Registro</a></li>
+                    <li class="nav-item ms-2"><span id="infoUsuario" class="text-white me-2 fw-bold"></span></li>
+                    <li class="nav-item"><button class="btn btn-sm btn-danger" onclick="cerrarSesion()">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="contenido">
+        <h1>Dashboard</h1>
+        <div class="tarjetas">
+            <div class="tarjeta">Productos <strong id="totalProductos">384</strong></div>
+            <div class="tarjeta">Unidades en stock <strong id="totalUnidades">2,140</strong></div>
+            <div class="tarjeta">Stock bajo <strong id="totalBajo">12</strong></div>
+            <div class="tarjeta">Agotados <strong id="totalAgotados">3</strong></div>
+        </div>
+        <div class="dos-columnas">
+            <div class="caja">
+                <h3>Ventas de la semana</h3>
+                <div class="grafica">
+                    <div class="barra" style="height: 40%"></div>
+                    <div class="barra" style="height: 60%"></div>
+                    <div class="barra" style="height: 45%"></div>
+                    <div class="barra" style="height: 75%"></div>
+                    <div class="barra" style="height: 65%"></div>
+                    <div class="barra" style="height: 100%"></div>
+                    <div class="barra" style="height: 80%"></div>
+                </div>
+                <div class="dias">
+                    <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+                </div>
+            </div>
+            <div class="caja">
+                <h3>Por reabastecer</h3>
+                <div id="listaReabastecer"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>MarketTrack 2026 | "Lo que necesitas lo mas cerca de ti" Diseñadores: Jose Luis Arredondo Hernandez | Marcos Alvaro Martinez Ibarra | Edgar Uriel Jimenez Hernandez</p>
+            <div class="d-flex justify-content-center gap-4">
+                <a href="#" class="fs-4 redes" title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="fs-4 redes" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="fs-4 redes" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="fs-4 redes" title="TikTok"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarAcceso('Administrador');
+            mostrarDashboard();
+        });
+    </script>
+</body>
+</html>

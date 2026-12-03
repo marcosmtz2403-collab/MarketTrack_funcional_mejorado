@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de producto</title>
+    <link rel="stylesheet" href="css/miEstilo.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.html">MarketTrack</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="producto.html">Producto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="carrito.html">Carrito</a></li>
+                    <li class="nav-item"><a class="nav-link" href="confirmacion.html">Confirmación</a></li>
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="inventario.html">Inventario</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="registro.html">Registro</a></li>
+                    <li class="nav-item ms-2"><span id="infoUsuario" class="text-white me-2 fw-bold"></span></li>
+                    <li class="nav-item"><button class="btn btn-sm btn-danger" onclick="cerrarSesion()">Salir</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="contenido">
+        <h1>Registrar producto</h1>
+        <div class="caja">
+            <form>
+                <label>Nombre del producto</label>
+                <input id="nombreRegistro" type="text" placeholder="Ej. Audifonos Bluetooth">
+
+                <label>Código</label>
+                <input id="codigoRegistro" type="text" placeholder="MT-007">
+
+                <label>Categoría</label>
+                <select id="categoriaRegistro">
+                    <option>Selecciona una opción</option>
+                    <option>Tecnología</option>
+                    <option>Accesorios</option>
+                    <option>Hogar</option>
+                    <option>Audio</option>
+                    <option>Otros</option>
+                </select>
+
+                <label>Precio</label>
+                <input id="precioRegistro" type="number" placeholder="0.00">
+
+                <label>Stock inicial</label>
+                <input id="stockRegistro" type="number" placeholder="0">
+
+                <label>Descripción</label>
+                <textarea id="descripcionRegistro" rows="4" placeholder="Describe el producto"></textarea>
+
+                <div class="botones-form">
+                    <a class="boton boton-gris" href="inventario.html">Cancelar</a>
+                    <button class="boton" type="button" onclick="guardarProducto()">Guardar producto</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p>MarketTrack 2026 | "Lo que necesitas lo mas cerca de ti" Diseñadores: Jose Luis Arredondo Hernandez | Marcos Alvaro Martinez Ibarra | Edgar Uriel Jimenez Hernandez</p>
+            <div class="d-flex justify-content-center gap-4">
+                <a href="#" class="fs-4 redes" title="Facebook"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="fs-4 redes" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="fs-4 redes" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="fs-4 redes" title="TikTok"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            verificarAcceso('Administrador');
+        });
+    </script>
+</body>
+</html>
